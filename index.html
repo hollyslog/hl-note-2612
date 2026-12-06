@@ -1121,6 +1121,7 @@
     "구매완료 · 일정 확인":   {cls:"st-check",   order:4, settled:false},
     "구매완료 · 일정 미확정": {cls:"st-bought-pend", order:3.7, settled:false},
     "일정 조율중":           {cls:"st-done-coord", order:5, settled:false},
+    "이사 후 결정":           {cls:"st-done-coord", order:6, settled:false},
     "조율중":               {cls:"st-coord",   order:7, settled:false},
     "대기":                 {cls:"st-wait",    order:8, settled:false}
   };
@@ -1151,13 +1152,11 @@
      checks:["쿠시노 침대: 해체 후 이동인지 통째로 이동인지 확인",
              "정수기 해체 가능 여부는 '이사 전 확인' 체크리스트에서 함께 확인"]},
 
-    {id:2, date:"2026-11-30", cat:"furniture", status:"조율중",
-     title:"에싸 브루클린 컴팩트 4인 혜택 마감",
+    {id:2, date:null, datelabel:"12/17(목) 이사 후", cat:"furniture", status:"이사 후 결정",
+     title:"에싸 브루클린 컴팩트 4인 소파",
      vendor:"에싸",
-     visit:{state:"결정 필요", text:"11/30 혜택 마감 전 결정 · 12/17 배송 가능 여부 확인"},
-     checks:["12/17 배송 가능 여부 확인 (제작 5~6주)",
-             "11/30 혜택 마감 전 주문 결정"],
-     memo:"크라비츠 크림화이트."},
+     visit:{state:"이사 후 결정", text:"12/17 이사 후 다시 결정"},
+     memo:"크라비츠 크림화이트 · 제작 5~6주."},
 
     {id:7, date:"2026-12-14", cat:"build", status:"예약 완료",
      title:"탄성코트 시공 (규조토 C패키지 · 화이트 진주)",
@@ -1258,10 +1257,10 @@
      pay:"unpaid",
      checks:["이사업체(yes2424) 정수기 해체 가능 여부 확인 — 가능하면 28,000원 절약"]},
 
-    {id:14, date:null, datelabel:"일정 조율중", cat:"build", status:"일정 조율중",
+    {id:14, date:"2026-12-18", cat:"build", status:"예약 완료",
      title:"홀리 바닥매트 (거실·주방 매트)",
      vendor:"파크론",
-     visit:{state:"연락 대기", text:"담당 팀장 연락 오면 시공일 확정"},
+     visit:{state:"확정", text:"12/18(금) 시공"},
      cost:[{k:"결제", v:"홀리 외할머니 선물", n:"우리 비용 합계 제외", total:true},
            {k:"우리 부담", v:"0원"},
            {k:"정가", v:"2,400,000원", n:"50,000원 할인 반영"},
@@ -1296,7 +1295,7 @@
     {room:"홀리방",       text:"나산가구: 주니어옷장 추가 봉 높이 전달하기", status:"전달 필요"},
     {room:"안방",         text:"보루네오 안방 슬라이딩장 — 기사 배정 확정 전화 받고 현관 비밀번호 전달", status:"전화 대기",
                           memo:"12/15(화) 신청 완료 · 비대면 설치"},
-    {room:"거실 / 홀리방", text:"소파(에싸 브루클린 컴팩트 4인) 결정 및 배송 예약"},
+    {room:"거실 / 홀리방", text:"소파(에싸 브루클린 컴팩트 4인) — 이사 후 결정"},
     {room:"컴퓨터방",     text:"기존 데스커 책상 사이즈 확인 후 유지",
                           memo:"새 책상 미구매 · 기존 데스커 사이즈 확인 후 그대로 사용"}
   ];
@@ -1323,7 +1322,7 @@
      total:"100,000원", paid:"0원", left:"100,000원", pay:"unpaid"},
     {name:"트리니홈 냉장고장", sub:"네이버 스마트스토어 · 12/17(목) 배송 요청", amt:379000, paidAmt:379000,
      total:"379,000원", paid:"379,000원", left:"0원", pay:"full"},
-    {name:"파크론 거실·주방 매트", sub:"홀리 외할머니 선물 · 우리 비용 합계 제외 · 50,000원 할인 반영 · 시공일 조율중", amt:0, paidAmt:0,
+    {name:"파크론 거실·주방 매트", sub:"홀리 외할머니 선물 · 우리 비용 합계 제외 · 50,000원 할인 반영 · 12/18(금) 시공", amt:0, paidAmt:0,
      total:"0원", totalSub:"외할머니 선물 · 정가 2,400,000원", paid:"—", left:"—", pay:"gift"},
     {name:"LG유플러스 TV 이전설치", sub:"12/17(목) 17:00 방문", amt:56100, paidAmt:0,
      total:"56,100원", paid:"0원", left:"56,100원", pay:"unpaid"},
@@ -1335,7 +1334,7 @@
 
   var PLANS = [
     {name:"에싸 브루클린 컴팩트 4인", amt:"2,982,000원",
-     note:"11/30 혜택 마감 전 결정 · 12/17 배송 가능 여부 확인"},
+     note:"12/17 이사 후 결정"},
     {name:"안방 기존 붙박이장 철거", amt:"250,000원 + 폐기물 별도",
      note:"유상승계 문의 중 · 철거 시 폐기물 신고 비용 추가"},
     {name:"거실 기존 냉장고장 처분", amt:"금액 미정",
