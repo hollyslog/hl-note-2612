@@ -611,6 +611,31 @@
   .pk-row:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
   .pk-row.done .ptx{color:var(--muted);font-weight:500;text-decoration:line-through;text-decoration-color:rgba(122,112,96,.4)}
   .pk-row.done .pnm{text-decoration:none}
+
+  /* 홀리 친구 집 외출 짐 — 누르면 펼쳐지는 체크리스트 */
+  .hollybag{
+    margin:11px 18px 4px;border:1px solid #D9E3DA;border-radius:14px;
+    background:linear-gradient(180deg,#FCFDFB,#F4F8F4);overflow:hidden;
+  }
+  .hollybag > summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .hollybag > summary::-webkit-details-marker{display:none}
+  .hollybag > summary::marker{content:""}
+  .hollybag > summary:focus-visible{outline:2px solid var(--sage);outline-offset:-2px}
+  .hb-sum{display:flex;align-items:center;gap:8px;padding:11px 13px}
+  .hb-ico{flex:none;font-size:13px;line-height:1}
+  .hb-txt{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .hb-txt b{font-size:12.4px;font-weight:800;color:var(--sage-ink);letter-spacing:-.01em}
+  .hb-txt small{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .hb-cnt{flex:none;padding:2px 8px;border-radius:999px;background:var(--sage-soft);color:var(--sage-ink);font-size:10px;font-weight:800}
+  .hb-arrow{
+    flex:none;width:7px;height:7px;margin:0 3px 3px 2px;
+    border-right:1.7px solid var(--sage-ink);border-bottom:1.7px solid var(--sage-ink);
+    transform:rotate(45deg);transition:transform .18s ease;
+  }
+  .hollybag[open] .hb-arrow{transform:rotate(-135deg);margin-bottom:0;margin-top:3px}
+  .hollybag[open] > summary{border-bottom:1px solid #E3EDE4}
+  .hb-body{padding:2px 13px 8px}
+  .hb-body .pk-row{padding:7.5px 0}
   .after .board-head{background:linear-gradient(135deg,#3F5B77 0%,#2E3E5C 100%)}
 
   /* 기존 집 만료 시 나중에 할 일 */
@@ -793,6 +818,7 @@
     .crow{padding:6px 9px;font-size:12px}
     .crow .ck{width:42px;font-size:10px}
     .prep{margin:8px 15px 12px;padding:10px 12px 8px}
+    .hollybag{margin:9px 15px 2px}
     .prep-row .ptx{font-size:12.4px}
     .guide{margin:14px 0 6px}
     .gd-head{padding:14px 15px 13px}
@@ -1045,6 +1071,17 @@
       <h3>당일 챙길 짐 체크리스트</h3>
       <p class="bd-sub">전날 밤에 미리 빼두고 아침에 한 번 더 확인하세요. 체크는 이 기기에 저장됩니다.</p>
     </div>
+    <details class="hollybag" id="hollyBag">
+      <summary>
+        <div class="hb-sum">
+          <span class="hb-ico" aria-hidden="true">🎒</span>
+          <span class="hb-txt"><b>홀리 친구 집 외출 짐</b><small>12/17</small></span>
+          <span class="hb-cnt" id="hollyBagCnt">0/16</span>
+          <span class="hb-arrow" aria-hidden="true"></span>
+        </div>
+      </summary>
+      <div class="hb-body" id="hollyBagHost"></div>
+    </details>
     <div class="pack-body" id="packHost"></div>
   </section>
 
@@ -1815,6 +1852,59 @@
   }
   mountCheckList("packHost", "moving-daypack-state-v1", PACK, "챙긴 것");
   mountCheckList("afterHost", "moving-after-state-v1", AFTER, "한 일");
+
+  /* ---------------- 홀리 친구 집 외출 짐 (누르면 펼쳐지는 체크리스트) ---------------- */
+  var HOLLY_BAG = [
+    {id:"bag-formula", text:"분유"},
+    {id:"bag-bottle",  text:"일회용젖병"},
+    {id:"bag-nipple",  text:"꼭지"},
+    {id:"bag-pouch",   text:"이유식 파우치 3개"},
+    {id:"bag-water",   text:"물병 2개"},
+    {id:"bag-bib",     text:"턱받이"},
+    {id:"bag-towel",   text:"손수건"},
+    {id:"bag-diaper",  text:"기저귀"},
+    {id:"bag-lotion",  text:"로션"},
+    {id:"bag-ziplock", text:"지퍼백"},
+    {id:"bag-clothes", text:"여벌옷"},
+    {id:"bag-vest",    text:"수면조끼"},
+    {id:"bag-doll",    text:"애착인형"},
+    {id:"bag-tooth",   text:"칫솔"},
+    {id:"bag-snack",   text:"아기간식"},
+    {id:"bag-gift",    text:"선물"}
+  ];
+  (function mountHollyBag(){
+    var host = document.getElementById("hollyBagHost");
+    var cntEl = document.getElementById("hollyBagCnt");
+    if (!host) return;
+    var KEY = "moving-hollybag-state-v1";
+    function read(){
+      try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }
+      catch(e){ return {}; }
+    }
+    function write(st){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+    function doneCount(st){ return HOLLY_BAG.filter(function(it){ return !!st[it.id]; }).length; }
+    var st0 = read();
+    host.innerHTML = HOLLY_BAG.map(function(it){
+      var on = !!st0[it.id];
+      return '<button type="button" class="pk-row' + (on ? ' done' : '') + '" data-bag="' + it.id + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' +
+          '<span class="box' + (on ? ' done' : '') + '" aria-hidden="true"></span>' +
+          '<span class="ptx">' + it.text + '</span>' +
+        '</button>';
+    }).join("");
+    if (cntEl) cntEl.textContent = doneCount(st0) + "/" + HOLLY_BAG.length;
+    host.addEventListener("click", function(ev){
+      var btn = ev.target.closest ? ev.target.closest("[data-bag]") : null;
+      if (!btn) return;
+      var id = btn.getAttribute("data-bag"), st = read(), now = !st[id];
+      st[id] = now;
+      write(st);
+      btn.classList.toggle("done", now);
+      btn.setAttribute("aria-checked", now ? "true" : "false");
+      var box = btn.querySelector(".box");
+      if (box) box.classList.toggle("done", now);
+      if (cntEl) cntEl.textContent = doneCount(st) + "/" + HOLLY_BAG.length;
+    });
+  })();
 
   clearBtn.addEventListener("click", function(){
     state.cat = "all"; state.date = null;
