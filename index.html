@@ -719,6 +719,26 @@
   .gd-sub b{font-weight:800;color:#fff}
   .gd-x{padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.16);font-size:10px;font-weight:700;color:#fff}
   .gd-sub2{margin:6px 0 0;font-size:10.8px;font-weight:500;line-height:1.5;color:rgba(255,255,255,.6)}
+  /* 제목 줄을 누르면 펼쳐지는 접이식 — 기본은 접힘(다른 접이식과 같은 방식) */
+  .guide > summary{display:block;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .guide > summary::-webkit-details-marker{display:none}
+  .guide > summary::marker{content:""}
+  .guide > summary:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+  .gd-tagrow{display:flex;align-items:center;gap:8px;justify-content:space-between}
+  .gd-toggle{
+    flex:none;display:inline-flex;align-items:center;gap:6px;
+    padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.16);
+    font-size:10px;font-weight:800;color:#fff;letter-spacing:0;white-space:nowrap;
+  }
+  .gd-toggle .t-open{display:none}
+  .guide[open] .gd-toggle .t-closed{display:none}
+  .guide[open] .gd-toggle .t-open{display:inline}
+  .gd-arrow{
+    width:6.5px;height:6.5px;margin-bottom:2.5px;
+    border-right:1.7px solid #fff;border-bottom:1.7px solid #fff;
+    transform:rotate(45deg);transition:transform .18s ease;
+  }
+  .guide[open] .gd-arrow{transform:rotate(-135deg);margin-bottom:0;margin-top:2.5px}
   .g-block{padding:14px 18px 15px;border-top:1px solid #E8ECF2}
   .g-block--first{border-top:0}
   .g-h{
@@ -958,13 +978,16 @@
 
   <div class="timeline" id="timeline"></div>
 
-  <section class="guide" id="moveinGuide" aria-label="12/15 조합원 입주수속 가이드">
-    <div class="gd-head">
-      <span class="gd-tag">12/15(화) · 조합원 입주수속</span>
+  <details class="guide" id="moveinGuide" aria-label="12/15 조합원 입주수속 가이드">
+    <summary class="gd-head">
+      <div class="gd-tagrow">
+        <span class="gd-tag">12/15(화) · 조합원 입주수속</span>
+        <span class="gd-toggle"><span class="t-closed">펼쳐서 보기</span><span class="t-open">접기</span><span class="gd-arrow" aria-hidden="true"></span></span>
+      </div>
       <h3>입주수속 가이드</h3>
-      <p class="gd-sub">204동 지상 1층 경로당 [H리셉션] · <b>09:00~16:30</b><span class="gd-x">점심 12:00~13:00 제외</span></p>
-      <p class="gd-sub2">입주지정기간 2026.10.31(토)~12.29(화) · 이 기간을 넘기면 잔금·대출 연체료가 붙어요</p>
-    </div>
+      <div class="gd-sub">204동 지상 1층 경로당 [H리셉션] · <b>09:00~16:30</b><span class="gd-x">점심 12:00~13:00 제외</span></div>
+      <div class="gd-sub2">입주지정기간 2026.10.31(토)~12.29(화) · 이 기간을 넘기면 잔금·대출 연체료가 붙어요</div>
+    </summary>
 
     <div class="g-block g-block--first">
       <h4 class="g-h"><span class="gi" aria-hidden="true">💸</span>입주수속 전에 끝내야 하는 납부·상환<span class="gx">현장수납 불가</span></h4>
@@ -1071,7 +1094,7 @@
         <a class="g-call" href="tel:023892313"><span class="ck">관리소 2단지</span><span class="cn">02-389-2313</span></a>
       </div>
     </div>
-  </section>
+  </details>
 
   <section class="board" id="dayBoard" aria-label="12/17 이사 당일 집중 보드">
     <div class="board-head">
@@ -1577,6 +1600,7 @@
 
   document.getElementById("peekMovein").addEventListener("click", function(){
     var el = document.getElementById("moveinGuide");
+    if (el && el.tagName === "DETAILS") el.open = true;
     window.scrollTo({ top: window.pageYOffset + el.getBoundingClientRect().top - 14, behavior:"smooth" });
   });
 
@@ -1585,7 +1609,9 @@
     var btn = (t && t.closest) ? t.closest("[data-guide]") : null;
     if (!btn) return;
     var el = document.getElementById(btn.getAttribute("data-guide"));
-    if (el) window.scrollTo({ top: window.pageYOffset + el.getBoundingClientRect().top - 14, behavior:"smooth" });
+    if (!el) return;
+    if (el.tagName === "DETAILS") el.open = true;
+    window.scrollTo({ top: window.pageYOffset + el.getBoundingClientRect().top - 14, behavior:"smooth" });
   });
 
   /* ---------------- 날짜 유틸 ---------------- */
