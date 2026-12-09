@@ -1053,6 +1053,18 @@
     <div class="bd-step">
       <div class="bd-num">3</div>
       <div class="bd-body">
+        <h4>폐기물 · 직접 버릴 것</h4>
+        <ul class="bd-list">
+          <li><b>폐기물 가구</b>거실장 · 소파 · 냉장고장 — 1층 지정장소에 놓아달라고 yes2424에 요청</li>
+          <li><b>식세기</b>빼두고, 싱크대장은 창고에서 옮기기</li>
+          <li><b>직접 버릴 것</b>거실매트</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bd-step">
+      <div class="bd-num">4</div>
+      <div class="bd-body">
         <h4>당일 정산할 것</h4>
         <div class="pay-list">
           <div class="pl-row"><span class="pl-k">yes2424 포장이사 잔금</span><span class="pl-v">1,700,000원</span></div>
@@ -1135,7 +1147,7 @@
         <li><b>장기수선충당금 정산</b><span>집주인에게 돌려받기</span></li>
         <li><b>만료 당일 계량기 촬영</b><span>가스·전기·수도 계량기 사진을 찍고 공과금·관리비 정산</span></li>
         <li><b>안방 붙박이장(보루네오)</b><span>유상승계 또는 철거 — 철거 시 250,000원 + 폐기물 처리</span></li>
-        <li><b>거실 냉장고장 처분</b><span>처리 방식 미정</span></li>
+        <li><b>거실 냉장고장 처분</b><span>12/17(목) 폐기물로 배출 · 1층 지정장소에 놓아달라고 요청</span></li>
       </ul>
     </div>
   </section>
@@ -1386,7 +1398,7 @@
     {name:"안방 기존 붙박이장 철거", amt:"250,000원 + 폐기물 별도",
      note:"유상승계 문의 중 · 철거 시 폐기물 신고 비용 추가"},
     {name:"거실 기존 냉장고장 처분", amt:"금액 미정",
-     note:"처리 방향 미정"}
+     note:"12/17(목) 폐기물로 배출 · 1층 지정장소"}
   ];
 
   /* ---------------- 비용 요약 렌더 ---------------- */
@@ -1706,7 +1718,8 @@
   var PREP = [
     {id:"clothes", text:"옷 정리 — 안 입는 옷·작아진 아기 옷 분류해서 처분", memo:"새 집 옷장에 넣을 것만 남기기"},
     {id:"trash",   text:"버릴 물건 정리 · 폐기물 처리", memo:"이사 전에 내놓으면 짐과 이사비가 줄어요"},
-    {id:"curtain", text:"암막커튼 처리 결정", memo:"지금은 남겨 두는 방향 · 2027년 6월경 이전 또는 처분"}
+    {id:"curtain", text:"암막커튼 처리 결정", memo:"지금은 남겨 두는 방향 · 2027년 6월경 이전 또는 처분"},
+    {id:"storage", text:"창고 짐 정리", memo:"이번 주 안에 — 버릴 것·가져갈 것 나누기"}
   ];
   var PREP_KEY = "moving-prep-state-v1";
   function prepState(){
