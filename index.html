@@ -1330,7 +1330,6 @@
       </summary>
       <div class="hb-body" id="hollySeparateHost"></div>
     </details>
-    <div class="pack-body" id="packHost"></div>
   </section>
 
   <section class="board pack after" id="afterBoard" aria-label="새 집 입주 후 할 일 체크리스트">
@@ -2026,18 +2025,7 @@
     if (cnt) cnt.textContent = PREP.filter(function(p){ return prepIsDone(p, st); }).length + "/" + PREP.length;
   });
 
-  /* ---------------- 이사 당일 챙길 짐 (전날 밤 분리 · 직접 챙기는 것) ---------------- */
-  var PACK = [
-    {ico:"\uD83C\uDF92", group:"이사업체에 안 맡기고 직접 챙기기",
-     sub:"한 가방에 모아 두고 손에 들고 이동",
-     items:[
-       {id:"pack-valuables", text:"귀중품 · 현금 · 시계/주얼리"},
-       {id:"pack-docs",      text:"신분증 · 인감도장 · 계약서/입주서류 등 중요 서류", memo:"12/15 입주수속 서류와 같은 곳에 두기"},
-       {id:"pack-devices",   text:"노트북 · 태블릿 · 휴대폰 충전기 · 멀티탭"},
-       {id:"pack-onsite",    text:"당일 현장 바로 쓸 물품 — 생수 · 휴지 · 물티슈 · 종량제/쓰레기봉투 · 가위/칼"},
-       {id:"pack-night",     text:"당일 밤 바로 쓸 세면도구 · 수건 · 잠옷 · 상비약", memo:"짐 풀리기 전에 씻고 잘 준비"}
-     ]}
-  ];
+  /* ---------------- 새 집 입주 후 할 일 ---------------- */
   var AFTER = [
     {ico:"\uD83C\uDFE0", group:"새 집 입주 후 할 일", plain:true,
      sub:"입주 후 며칠 안에 끝내면 되는 것들",
@@ -2096,7 +2084,6 @@
       if (tot) tot.textContent = total(st) + "/" + all.length;
     });
   }
-  mountCheckList("packHost", "moving-daypack-state-v1", PACK, "챙긴 것");
   mountCheckList("afterHost", "moving-after-state-v1", AFTER, "한 일");
 
   /* ---------------- 홀리 친구 집 외출 짐 (누르면 펼쳐지는 체크리스트) ---------------- */
