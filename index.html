@@ -1324,7 +1324,7 @@
         <div class="hb-sum">
           <span class="hb-ico" aria-hidden="true">🍼</span>
           <span class="hb-txt"><b>홀리 짐 · 따로 챙기기</b><small>이사 당일 가방에 따로 — 업체 짐에 넣지 않기</small></span>
-          <span class="hb-cnt" id="hollySeparateCnt">0/12</span>
+          <span class="hb-cnt" id="hollySeparateCnt">0/8</span>
           <span class="hb-arrow" aria-hidden="true"></span>
         </div>
       </summary>
@@ -2151,17 +2151,13 @@
   }
   var HOLLY_SEPARATE_BAG = [
     {id:"hsep-bedpad",   text:"침대패드"},
+    {id:"hsep-blanket",  text:"당일 밤 이불"},
     {id:"hsep-clothdiaper", text:"천기저귀"},
-    {id:"hsep-bottle",   text:"젖병"},
-    {id:"hsep-detergent", text:"소분 젖병세제"},
-    {id:"hsep-scrubber", text:"수세미"},
-    {id:"hsep-sterilbag", text:"소독백"},
     {id:"hsep-towel",    text:"아기 수건"},
-    {id:"hsep-wash",     text:"아기 워시"},
-    {id:"hsep-atopalm",  text:"아토팜 (로션·크림)"},
-    {id:"hsep-diaper",   text:"기저귀"},
-    {id:"hsep-wipes",    text:"물티슈"},
-    {id:"hsep-blanket",  text:"당일 밤 이불"}
+    {id:"hsep-bottle",   text:"젖병 · 꼭지"},
+    {id:"hsep-detergent", text:"소분 젖병세제 · 수세미"},
+    {id:"hsep-sterilbag", text:"소독백"},
+    {id:"hsep-wash",     text:"아기 워시 · 아토팜"}
   ];
   mountBagList("hollyBagHost", "hollyBagCnt", "moving-hollybag-state-v1", HOLLY_BAG);
   mountBagList("separateBagHost", "separateBagCnt", "moving-separatebag-state-v1", SEPARATE_BAG);
