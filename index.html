@@ -1082,6 +1082,17 @@
       </summary>
       <div class="hb-body" id="hollyBagHost"></div>
     </details>
+    <details class="hollybag" id="separateBag">
+      <summary>
+        <div class="hb-sum">
+          <span class="hb-ico" aria-hidden="true">🔐</span>
+          <span class="hb-txt"><b>따로 챙길 짐</b><small>이사업체에 안 맡기고 직접</small></span>
+          <span class="hb-cnt" id="separateBagCnt">0/6</span>
+          <span class="hb-arrow" aria-hidden="true"></span>
+        </div>
+      </summary>
+      <div class="hb-body" id="separateBagHost"></div>
+    </details>
     <div class="pack-body" id="packHost"></div>
   </section>
 
@@ -1868,26 +1879,33 @@
     {id:"bag-strawcup", text:"빨대컵"},
     {id:"bag-wallet",  text:"라니 지갑"}
   ];
-  (function mountHollyBag(){
-    var host = document.getElementById("hollyBagHost");
-    var cntEl = document.getElementById("hollyBagCnt");
+  var SEPARATE_BAG = [
+    {id:"sep-pc",     text:"컴퓨터 본체"},
+    {id:"sep-ring",   text:"홀리 백일금반지"},
+    {id:"sep-jewelry", text:"란 티파니목걸이 / 애플워치"},
+    {id:"sep-underwear", text:"속옷"},
+    {id:"sep-beauty", text:"뷰티기기"},
+    {id:"sep-card",   text:"신용카드"}
+  ];
+  function mountBagList(hostId, cntId, KEY, ITEMS){
+    var host = document.getElementById(hostId);
+    var cntEl = document.getElementById(cntId);
     if (!host) return;
-    var KEY = "moving-hollybag-state-v1";
     function read(){
       try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }
       catch(e){ return {}; }
     }
     function write(st){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
-    function doneCount(st){ return HOLLY_BAG.filter(function(it){ return !!st[it.id]; }).length; }
+    function doneCount(st){ return ITEMS.filter(function(it){ return !!st[it.id]; }).length; }
     var st0 = read();
-    host.innerHTML = HOLLY_BAG.map(function(it){
+    host.innerHTML = ITEMS.map(function(it){
       var on = !!st0[it.id];
       return '<button type="button" class="pk-row' + (on ? ' done' : '') + '" data-bag="' + it.id + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' +
           '<span class="box' + (on ? ' done' : '') + '" aria-hidden="true"></span>' +
           '<span class="ptx">' + it.text + '</span>' +
         '</button>';
     }).join("");
-    if (cntEl) cntEl.textContent = doneCount(st0) + "/" + HOLLY_BAG.length;
+    if (cntEl) cntEl.textContent = doneCount(st0) + "/" + ITEMS.length;
     host.addEventListener("click", function(ev){
       var btn = ev.target.closest ? ev.target.closest("[data-bag]") : null;
       if (!btn) return;
@@ -1898,9 +1916,11 @@
       btn.setAttribute("aria-checked", now ? "true" : "false");
       var box = btn.querySelector(".box");
       if (box) box.classList.toggle("done", now);
-      if (cntEl) cntEl.textContent = doneCount(st) + "/" + HOLLY_BAG.length;
+      if (cntEl) cntEl.textContent = doneCount(st) + "/" + ITEMS.length;
     });
-  })();
+  }
+  mountBagList("hollyBagHost", "hollyBagCnt", "moving-hollybag-state-v1", HOLLY_BAG);
+  mountBagList("separateBagHost", "separateBagCnt", "moving-separatebag-state-v1", SEPARATE_BAG);
 
   clearBtn.addEventListener("click", function(){
     state.cat = "all"; state.date = null;
