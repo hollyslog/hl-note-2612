@@ -629,6 +629,19 @@
   .db-ul li{position:relative;padding-left:9px;font-size:11.6px;line-height:1.5;font-weight:550;color:#5F5B53}
   .db-ul li::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;border-radius:50%;background:var(--line-strong)}
 
+  /* 3번 yes2424 요청 — 이 카드만 캡처해 업체에 전달 */
+  .req-card{border:1px solid #D9E3DA;border-radius:14px;background:#fff;overflow:hidden}
+  .req-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:10px 13px;background:#F1F6F2;border-bottom:1px solid #E3EDE4}
+  .req-h b{font-size:12.5px;font-weight:800;color:var(--sage-ink);letter-spacing:-.01em}
+  .req-h span{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .req-g{padding:10px 13px 11px}
+  .req-g + .req-g{border-top:1px solid #F1EFE8}
+  .req-gh{margin:0 0 5px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#7A6228}
+  .req-g .db-ul{gap:5px}
+  .req-g .db-ul li{font-size:11.9px;line-height:1.6;padding-left:10px;color:#55524B}
+  .req-g .db-ul li b{font-weight:800;color:var(--ink)}
+  .req-g .db-ul li i{font-style:normal;color:#8A8478}
+
   /* 당일 정산 */
   .db-pay{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
   .db-pay-row{display:flex;align-items:baseline;gap:12px;padding:9px 12px}
@@ -1122,7 +1135,7 @@
     <div class="board-head">
       <span class="bd-tag">D-DAY · 12/17(목)</span>
       <h3>이사 당일 집중 보드</h3>
-      <p class="bd-sub">이날 볼 것만 모았어요 — 흐름 · 커튼/블라인드 · 현장 요청 · 폐기물 · 정산</p>
+      <p class="bd-sub">이날 볼 것만 모았어요 — 흐름 · 커튼/블라인드 · yes2424 요청 · 타업체/직접 · 정산</p>
     </div>
 
     <div class="db-glance" aria-hidden="true">
@@ -1182,17 +1195,30 @@
     </section>
 
     <section class="db-sec" aria-labelledby="dbH-vendor">
-      <h4 class="db-h" id="dbH-vendor"><span class="db-no">3</span>업체별 현장 요청</h4>
-      <div class="db-cards">
-        <div class="db-card">
-          <div class="db-card-h"><b>yes2424</b><em class="db-tagx sage">이사팀</em></div>
+      <h4 class="db-h" id="dbH-vendor"><span class="db-no">3</span>yes2424 이사업체 요청<em class="db-tagx sage">캡처 전달용</em></h4>
+      <div class="req-card" id="vendorReq" aria-label="yes2424 이사업체 요청 — 캡처 전달용">
+        <div class="req-h"><b>yes2424</b><span>12/17(목) · 남2 · 여2</span></div>
+        <div class="req-g">
+          <p class="req-gh">출발지 · 장위</p>
           <ul class="db-ul">
-            <li>쿠시노 침대 — 해체 vs 통째 이동 확인</li>
-            <li>정수기 해체 가능 여부</li>
-            <li>커튼 · 블라인드 옮길 위치 전달</li>
-            <li>거실 회전책장 — 책 넣지 말고 빼둔 상태 유지 (12/18 매트 시공용)</li>
+            <li><b>폐기물 배출</b> — 거실장 · 소파 · 냉장고장 · 플라스틱 수납장을 1층 지정장소에</li>
+            <li><b>주방</b> — 식세기 빼두기 · 싱크대장 창고에서 옮기기</li>
           </ul>
         </div>
+        <div class="req-g">
+          <p class="req-gh">도착지 · 메디알레</p>
+          <ul class="db-ul">
+            <li><b>거실 회전책장</b> — 책 넣지 말고 빈 상태 유지 <i>(12/18 매트 시공용)</i></li>
+            <li><b>커튼 · 블라인드 이전설치</b> — 거실 커튼 → 새 집 거실 / 안방 암막커튼 → 장위 거실 / 컴퓨터방 커튼 → 새 집 안방 베란다문 / 블라인드 → 새 집 컴퓨터방 <i>(규격 맞을 시)</i></li>
+            <li><b>방별 큰 가구 배치</b> — 아래 「새 집 방별 배치」 그대로</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="db-sec" aria-labelledby="dbH-other">
+      <h4 class="db-h" id="dbH-other"><span class="db-no">4</span>타업체 · 직접 챙길 것</h4>
+      <div class="db-cards">
         <div class="db-card">
           <div class="db-card-h"><b>LG유플러스</b><em class="db-tagx">17:00</em></div>
           <ul class="db-ul">
@@ -1207,25 +1233,14 @@
             <li>받은 뒤 하자 확인</li>
           </ul>
         </div>
+        <div class="db-card">
+          <div class="db-card-h"><b>직접 처리 · 사전 확인</b></div>
+          <ul class="db-ul">
+            <li><b>직접 버릴 것</b> — 거실매트</li>
+            <li><b>yes2424 사전 확인</b> — 쿠시노 침대 해체 · 통째 이동 여부 / 정수기 해체 가능 여부</li>
+          </ul>
+        </div>
       </div>
-    </section>
-
-    <section class="db-sec" aria-labelledby="dbH-trash">
-      <h4 class="db-h" id="dbH-trash"><span class="db-no">4</span>폐기물 · 직접 버릴 것</h4>
-      <ul class="db-list">
-        <li class="db-row">
-          <span class="db-v"><b>폐기물 가구</b><span>거실장 · 소파 · 냉장고장 · 플라스틱 수납장 → 1층 지정장소에 놓아달라고 yes2424에 요청</span></span>
-        </li>
-        <li class="db-row">
-          <span class="db-v"><b>식세기</b><span>빼두기</span></span>
-        </li>
-        <li class="db-row">
-          <span class="db-v"><b>싱크대장</b><span>창고에서 옮기기</span></span>
-        </li>
-        <li class="db-row">
-          <span class="db-v"><b>직접 버릴 것</b><span>거실매트</span></span>
-        </li>
-      </ul>
     </section>
 
     <section class="db-sec" aria-labelledby="dbH-pay">
