@@ -629,18 +629,53 @@
   .db-ul li{position:relative;padding-left:9px;font-size:11.6px;line-height:1.5;font-weight:550;color:#5F5B53}
   .db-ul li::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;border-radius:50%;background:var(--line-strong)}
 
-  /* 3번 yes2424 요청 — 이 카드만 캡처해 업체에 전달 */
-  .req-card{border:1px solid #D9E3DA;border-radius:14px;background:#fff;overflow:hidden}
-  .req-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:10px 13px;background:#F1F6F2;border-bottom:1px solid #E3EDE4}
-  .req-h b{font-size:12.5px;font-weight:800;color:var(--sage-ink);letter-spacing:-.01em}
-  .req-h span{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0}
-  .req-g{padding:10px 13px 11px}
-  .req-g + .req-g{border-top:1px solid #F1EFE8}
-  .req-gh{margin:0 0 5px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#7A6228}
-  .req-g .db-ul{gap:5px}
-  .req-g .db-ul li{font-size:11.9px;line-height:1.6;padding-left:10px;color:#55524B}
-  .req-g .db-ul li b{font-weight:800;color:var(--ink)}
-  .req-g .db-ul li i{font-style:normal;color:#8A8478}
+  /* 3번 yes2424 요청 — 이 카드만 캡처해 업체에 전달 (모바일 가독성 우선) */
+  .req-card{border:1px solid #CFDCD1;border-radius:16px;background:#fff;overflow:hidden}
+  .req-h{
+    display:flex;align-items:baseline;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;
+    padding:15px 16px 14px;background:#EDF4EE;border-bottom:1px solid #DBE7DC;
+  }
+  .req-h b{font-size:17.5px;font-weight:800;color:var(--sage-ink);letter-spacing:-.03em;line-height:1.25}
+  .req-h span{font-size:13.5px;font-weight:800;color:#57685B;letter-spacing:-.01em;line-height:1.3}
+  .req-g{padding:14px 16px 6px;background:#fff}
+  .req-g + .req-g{border-top:2px solid #EAF0E9}
+  .req-gh{display:flex;align-items:center;gap:7px;margin:0 0 4px}
+  .req-gh b{
+    display:inline-block;padding:3px 10px;border-radius:8px;background:var(--sage);color:#fff;
+    font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.45;
+  }
+  .req-gh span{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
+  .req-list{list-style:none;margin:0;padding:0}
+  .req-li{padding:10px 0 11px}
+  .req-li + .req-li{border-top:1px solid #EEF1EA}
+  .req-line{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .req-k{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.35}
+  .req-arw{font-size:14px;font-weight:800;color:#A9B3A4;line-height:1.35}
+  .req-do{font-size:15.5px;font-weight:800;color:var(--terra-ink);letter-spacing:-.02em;line-height:1.35}
+  .req-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .req-chip{
+    padding:4px 9px;border-radius:8px;background:#F5F7F2;border:1px solid #E3E9DD;
+    font-size:14px;font-weight:700;color:#4C5249;letter-spacing:-.01em;line-height:1.35;
+  }
+  .req-chip.hi{background:var(--sage-soft);border-color:#D3E2D5;color:var(--sage-ink);font-weight:800}
+  .req-sub{margin:9px 0 2px;font-size:14px;font-weight:800;letter-spacing:.01em;color:#57685B;line-height:1.4}
+  .req-tbl{margin:0 0 8px;border-top:1px solid #E8ECE2}
+  .req-tr{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);gap:8px;align-items:baseline;
+    padding:10px 0;border-bottom:1px solid #E8ECE2;
+  }
+  .req-tr:last-child{border-bottom:0}
+  .req-tr .a{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.4}
+  .req-tr .b{font-size:15px;font-weight:800;color:var(--sage-ink);letter-spacing:-.02em;line-height:1.4}
+  .req-tr .b::before{content:"→";margin-right:5px;color:#ADB7A8;font-weight:800}
+  .req-note{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:#8A857A;letter-spacing:0;line-height:1.3}
+  .req-foot{
+    padding:12px 16px 14px;background:#F9FBF8;border-top:1px solid #EAF0E9;
+    font-size:14px;font-weight:800;color:#4C5249;letter-spacing:-.01em;line-height:1.45;
+  }
+  .db-h--cap{font-size:15.5px;gap:9px;margin-bottom:11px}
+  .db-h--cap .db-no{width:23px;height:23px;font-size:12px}
+  .db-h--cap .db-tagx{font-size:11px;padding:2px 9px;vertical-align:1px}
 
   /* 당일 정산 */
   .db-pay{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
@@ -705,23 +740,33 @@
 
   /* ---------- 새 집 방별 배치 (이사업체 전달용) ---------- */
   .layout{border-color:#D8DFE8;background:linear-gradient(180deg,#FFFFFF,#F7F9FC)}
-  .layout .board-head{background:linear-gradient(135deg,#4A6076 0%,#2E3E5C 100%)}
-  .lay-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 18px 4px}
-  .lay-card{padding:11px 12px 12px;border:1px solid #E3E8EF;border-radius:13px;background:#fff}
+  .layout .board-head{background:linear-gradient(135deg,#4A6076 0%,#2E3E5C 100%);padding:18px 18px 16px}
+  .layout .board-head h3{font-size:20px;margin-top:9px}
+  .layout .bd-tag{font-size:11px;padding:4px 10px}
+  .layout .bd-sub{font-size:13.5px;font-weight:800;color:rgba(255,255,255,.84);margin-top:7px}
+  .lay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:10px;padding:14px 15px 4px}
+  .lay-card{padding:14px 15px 14px;border:1px solid #E1E7F0;border-radius:14px;background:#fff}
   .lay-card--wide{grid-column:1/-1}
-  .lay-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-  .lay-rm{font-size:12.6px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
-  .lay-nm{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0}
-  .lay-ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
-  .lay-ul li{position:relative;padding-left:9px;font-size:11.8px;line-height:1.5;font-weight:600;color:#4C5249}
-  .lay-ul li::before{content:"";position:absolute;left:0;top:7.5px;width:3px;height:3px;border-radius:50%;background:var(--line-strong)}
-  .lay-ul b{font-weight:800;color:var(--ink)}
-  .lay-note{
-    margin:7px 0 0;padding:7px 9px;border-radius:9px;background:#F5F7FA;
-    box-shadow:inset 0 0 0 1px #E3E8EF;font-size:10.8px;line-height:1.5;font-weight:600;color:#5A6472;
+  .lay-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;padding-bottom:9px;border-bottom:1px solid #EDF0F5}
+  .lay-rm{font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.025em;line-height:1.25}
+  .lay-nm{font-size:13px;font-weight:800;color:#7C8798;letter-spacing:-.01em}
+  .lay-ul{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .lay-ul li{position:relative;padding-left:11px;font-size:15px;line-height:1.4;font-weight:700;color:#2E3742;letter-spacing:-.02em}
+  .lay-ul li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:#9BA6B6}
+  .lay-ul b{font-weight:800;color:var(--navy)}
+  .lay-tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:9px}
+  .lay-tag{
+    padding:3px 8px;border-radius:7px;background:#F3F6FA;border:1px solid #E1E7F0;
+    font-size:13px;font-weight:800;color:#41505F;letter-spacing:-.01em;line-height:1.4;
   }
-  .lay-note b{font-weight:800;color:#3A4554}
-  .lay-foot{margin:0;padding:10px 18px 15px;font-size:10.8px;line-height:1.5;font-weight:600;color:var(--muted)}
+  .lay-tag.hi{background:var(--navy-soft);border-color:#DBE4F1;color:var(--navy)}
+  .lay-tags .ar{font-size:12px;font-weight:800;color:#ACB5C1;line-height:1}
+  .lay-note{
+    margin:9px 0 0;padding:8px 10px;border-radius:9px;background:#F5F7FA;
+    box-shadow:inset 0 0 0 1px #E3E8EF;font-size:13.5px;line-height:1.45;font-weight:800;color:#48525F;letter-spacing:-.01em;
+  }
+  .lay-note b{font-weight:800;color:var(--navy)}
+  .lay-foot{margin:0;padding:12px 16px 16px;font-size:13.5px;line-height:1.45;font-weight:800;color:#6B7686;letter-spacing:-.01em}
 
   /* 기존 집 만료 시 나중에 할 일 */
   .later .board-head{background:linear-gradient(135deg,#7B7060 0%,#4C5249 100%)}
@@ -1195,23 +1240,44 @@
     </section>
 
     <section class="db-sec" aria-labelledby="dbH-vendor">
-      <h4 class="db-h" id="dbH-vendor"><span class="db-no">3</span>yes2424 이사업체 요청<em class="db-tagx sage">캡처 전달용</em></h4>
+      <h4 class="db-h db-h--cap" id="dbH-vendor"><span class="db-no">3</span>yes2424 이사업체 요청<em class="db-tagx sage">캡처 전달용</em></h4>
       <div class="req-card" id="vendorReq" aria-label="yes2424 이사업체 요청 — 캡처 전달용">
-        <div class="req-h"><b>yes2424</b><span>12/17(목) · 남2 · 여2</span></div>
+        <div class="req-h"><b>yes2424 이사 요청</b><span>12/17(목) · 남2 · 여2</span></div>
+
         <div class="req-g">
-          <p class="req-gh">출발지 · 장위</p>
-          <ul class="db-ul">
-            <li><b>폐기물 배출</b> — 거실장 · 소파 · 냉장고장 · 플라스틱 수납장을 1층 지정장소에</li>
-            <li><b>주방</b> — 식세기 빼두기 · 싱크대장 창고에서 옮기기</li>
+          <p class="req-gh"><b>출발지</b><span>장위</span></p>
+          <ul class="req-list">
+            <li class="req-li">
+              <div class="req-line"><span class="req-k">폐기물</span><span class="req-arw">→</span><span class="req-do">1층 지정장소 배출</span></div>
+              <div class="req-chips"><span class="req-chip">거실장</span><span class="req-chip">소파</span><span class="req-chip">냉장고장</span><span class="req-chip">플라스틱 수납장</span></div>
+            </li>
+            <li class="req-li">
+              <div class="req-line"><span class="req-k">식세기</span><span class="req-arw">→</span><span class="req-do">빼두고 이동</span></div>
+            </li>
+            <li class="req-li">
+              <div class="req-line"><span class="req-k">싱크대장</span><span class="req-arw">→</span><span class="req-do">창고에서 이동</span></div>
+            </li>
           </ul>
         </div>
+
         <div class="req-g">
-          <p class="req-gh">도착지 · 메디알레</p>
-          <ul class="db-ul">
-            <li><b>거실 회전책장</b> — 책 넣지 말고 빈 상태 유지 <i>(12/18 매트 시공용)</i></li>
-            <li><b>커튼 · 블라인드 이전설치</b> — 거실 커튼 → 새 집 거실 / 안방 암막커튼 → 장위 거실 / 컴퓨터방 커튼 → 새 집 안방 베란다문 / 블라인드 → 새 집 컴퓨터방 <i>(규격 맞을 시)</i></li>
-            <li><b>방별 큰 가구 배치</b> — 아래 「새 집 방별 배치」 그대로</li>
+          <p class="req-gh"><b>도착지</b><span>메디알레</span></p>
+          <ul class="req-list">
+            <li class="req-li">
+              <div class="req-line"><span class="req-k">거실 회전책장</span><span class="req-arw">→</span><span class="req-do">책 빼둔 빈 상태로 배치</span></div>
+              <div class="req-chips"><span class="req-chip hi">12/18 매트 시공</span></div>
+            </li>
+            <li class="req-li">
+              <div class="req-line"><span class="req-k">방별 큰 가구</span><span class="req-arw">→</span><span class="req-do">「새 집 방별 배치」 그대로</span></div>
+            </li>
           </ul>
+          <p class="req-sub">커튼 · 블라인드 이전설치</p>
+          <div class="req-tbl">
+            <div class="req-tr"><span class="a">거실 커튼</span><span class="b">새 집 거실</span></div>
+            <div class="req-tr"><span class="a">안방 암막</span><span class="b">장위 거실</span></div>
+            <div class="req-tr"><span class="a">컴퓨터방 커튼</span><span class="b">새 집 안방 베란다문</span></div>
+            <div class="req-tr"><span class="a">블라인드<span class="req-note">규격 맞을 때</span></span><span class="b">새 집 컴퓨터방</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1230,6 +1296,7 @@
           <ul class="db-ul">
             <li>배송 도착 시간 확인</li>
             <li>설치 위치 지정</li>
+            <li><b>주니어옷장 추가 봉</b> — 내부 바닥판 위 65cm (상단 79 / 하단 65)</li>
             <li>받은 뒤 하자 확인</li>
           </ul>
         </div>
@@ -1258,8 +1325,8 @@
   <section class="board layout" id="layoutBoard" aria-label="새 집 방별 가구 배치 — 이사업체 전달용">
     <div class="board-head">
       <span class="bd-tag">이사업체 전달용</span>
-      <h3>🗺️ 새 집 방별 배치</h3>
-      <p class="bd-sub">이 화면을 이사팀에 그대로 보여주세요 — 방마다 들어갈 가구와 놓을 자리</p>
+      <h3>새 집 방별 배치</h3>
+      <p class="bd-sub">방 이름 → 들어갈 가구</p>
     </div>
     <div class="lay-grid">
       <div class="lay-card">
@@ -1273,7 +1340,7 @@
         <ul class="lay-ul">
           <li>스타일러</li>
         </ul>
-        <p class="lay-note">안 되면 → <b>침실3 홀리방 창문 쪽 가장 안쪽</b></p>
+        <p class="lay-note">안 되면 → <b>홀리방 창문 쪽 안쪽</b></p>
       </div>
       <div class="lay-card">
         <div class="lay-h"><span class="lay-rm">침실2</span><span class="lay-nm">컴퓨터방</span></div>
@@ -1282,7 +1349,7 @@
           <li>블랙선반 2개</li>
           <li>책상</li>
         </ul>
-        <p class="lay-note">셋 다 이동 · <b>세부 배치는 추후 결정</b></p>
+        <p class="lay-note"><b>3개 모두 이동</b> · 세부 위치는 현장에서</p>
       </div>
       <div class="lay-card">
         <div class="lay-h"><span class="lay-rm">침실3</span><span class="lay-nm">홀리방</span></div>
@@ -1291,19 +1358,20 @@
           <li>나산가구 주니어옷장</li>
           <li>5단 서랍장</li>
         </ul>
-        <p class="lay-note">스타일러 들어오면 창문 쪽부터 <b>스타일러 → 주니어옷장 → 서랍장 → 방문</b> 순서</p>
+        <div class="lay-tags"><span class="lay-tag">창문 쪽</span><span class="ar">→</span><span class="lay-tag hi">스타일러</span><span class="ar">→</span><span class="lay-tag">주니어옷장</span><span class="ar">→</span><span class="lay-tag">5단 서랍장</span><span class="ar">→</span><span class="lay-tag">방문</span></div>
       </div>
       <div class="lay-card lay-card--wide">
         <div class="lay-h"><span class="lay-rm">거실</span></div>
         <ul class="lay-ul">
-          <li>회전책장 <b>책 넣지 말고 빼둔 상태 유지</b> — 12/18 매트 시공용</li>
+          <li>회전책장 — <b>책 빼둔 빈 상태</b></li>
           <li>북카트</li>
-          <li>티비스탠드</li>
-          <li>배송 오는 나산가구 <b>교구장 · 전면책장</b></li>
+          <li>TV스탠드</li>
+          <li>나산가구 <b>교구장 · 전면책장</b> (배송)</li>
         </ul>
+        <div class="lay-tags"><span class="lay-tag hi">12/18 매트 시공</span></div>
       </div>
     </div>
-    <p class="lay-foot">가구 위치는 현장에서 조정될 수 있어요 · 12/17(목) 이사 당일 yes2424 팀에 전달</p>
+    <p class="lay-foot">현장에서 조정 가능 · 12/17(목)</p>
   </section>
 
   <section class="board pack" id="packBoard" aria-label="이사 당일 챙길 짐 체크리스트">
@@ -1532,8 +1600,8 @@
      cost:[{k:"제품가", v:"1,266,400원", n:"잔금 0원", st:"full"},
            {k:"배송비", v:"120,000원", st:"unpaid"}],
      checks:["12/17 배송 확정 여부 업체 회신 확인",
-             "주니어옷장 추가 봉 높이 전달하기"],
-     memo:"주니어옷장(샌드베이지·봉 추가) / 5단 서랍장 / 북앤드 책장(화이트) / 전면책장 1000(화이트) / 교구장서랍함 3개(레몬크림)"},
+             "주니어옷장 추가 봉: 내부 바닥판 위 65cm (상단 79 / 하단 65) 전달하기"],
+     memo:"주니어옷장(샌드베이지·봉 추가 → 내부 바닥판 위 65cm / 상단 79 · 하단 65) / 5단 서랍장 / 북앤드 책장(화이트) / 전면책장 1000(화이트) / 교구장서랍함 3개(레몬크림)"}, 
 
     {id:13, date:"2026-12-17", cat:"furniture", status:"구매완료",
      title:"거실 신규 냉장고장 배송",
@@ -1598,7 +1666,8 @@
                           memo:"이사업체가 해체 가능하면 해체비 28,000원 절약 · 불가하면 SK매직에 해체까지 요청"},
     {room:"공통",         text:"조합사무실(02-385-0050)에 추가이주비 이자 금액 확인", status:"12/14(월) 확인",
                           memo:"12/15(화) 입주수속 당일 납부용 · 주말·공휴일 전날이면 평일 업무시간에 확인"},
-    {room:"홀리방",       text:"나산가구: 주니어옷장 추가 봉 높이 전달하기", status:"전달 필요"},
+    {room:"홀리방",       text:"나산가구: 주니어옷장 추가 봉 높이 전달", status:"전달 필요",
+                          memo:"추가 봉: 내부 바닥판 위 65cm (상단 79 / 하단 65)"}, 
     {room:"안방",         text:"보루네오 안방 슬라이딩장 — 기사 배정 확정 전화 받고 현관 비밀번호 전달", status:"전화 대기",
                           memo:"12/15(화) 신청 완료 · 비대면 설치"},
     {room:"거실 / 홀리방", text:"소파(에싸 브루클린 컴팩트 4인) — 이사 후 결정"},
