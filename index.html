@@ -283,6 +283,44 @@
   .item.undated .card{border-style:dashed;background:rgba(255,255,255,.66)}
   .item.hero-item .card h3{font-size:18px}
 
+  /* ---------- 지난 일정 접힘 ---------- */
+  .item.past::before{background:var(--gray-soft);border-color:var(--line-strong)}
+  .item.past .when{color:var(--muted)}
+  .item.past .when .cal-ico{opacity:.65}
+  .ct-right{display:flex;align-items:center;gap:7px;flex:none;margin-left:auto}
+  .fold-chev{
+    flex:none;width:20px;height:20px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--gray-soft);color:var(--ink-soft);
+    box-shadow:inset 0 0 0 1px var(--line);
+    transition:transform .22s ease,background .2s ease,color .2s ease;
+  }
+  .fold-chev::before{
+    content:"";width:5px;height:5px;margin-top:-2px;
+    border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+    transform:rotate(45deg);
+  }
+  .item.fold .card-head{cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
+  .item.fold .card-head:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+  .item.fold .card-head:hover .fold-chev{background:#E9E4DB;color:var(--ink)}
+  .item.fold.is-collapsed .card-body{display:none}
+  .item.fold:not(.is-collapsed) .fold-chev{
+    transform:rotate(180deg);background:var(--sage-soft);color:var(--sage-ink);
+    box-shadow:inset 0 0 0 1px #CFE0D2;
+  }
+  .item.fold:not(.is-collapsed) .fold-sum{display:none}
+  .fold-sum{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .fold-tag{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:3px 8px;border-radius:999px;background:var(--gray-soft);color:#77726A;
+    font-size:10.5px;font-weight:800;letter-spacing:-.005em;white-space:nowrap;
+  }
+  .fold-total{
+    margin-left:auto;display:inline-flex;align-items:baseline;gap:5px;
+    font-size:11.8px;font-weight:750;color:var(--ink-soft);letter-spacing:-.01em;white-space:nowrap;
+  }
+  .fold-total .ft-k{font-size:9.5px;font-weight:800;letter-spacing:.05em;color:var(--muted)}
+
   .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;row-gap:7px}
   .when{
     font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--ink-soft);
@@ -1844,7 +1882,11 @@
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   function ymd(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
   function parse(s){ var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
-  function todayMidnight(){ var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  /* 오늘 날짜는 기기 시간대와 상관없이 한국 시간(Asia/Seoul, UTC+9) 기준으로 판별 */
+  function todayMidnight(){
+    var n = new Date(Date.now() + 9 * 3600000);
+    return new Date(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+  }
   function daysBetween(a, b){ return Math.round((b - a) / 86400000); }
 
   var TODAY = todayMidnight();
@@ -2031,28 +2073,53 @@
     '</div>';
   }
 
+  /* 지난 일정 접힘 — 날짜가 지난 카드는 기본으로 접힌다.
+     이 기기에서 펼친 카드는 화면 안에서만 기억하고, 새로 고치면 다시 기본(접힘)으로 돌아간다. */
+  var foldOpen = {};
+
+  function foldSumHTML(e){
+    var out = '<span class="fold-tag">지난 일정</span>';
+    if (e.pay) out += payTag(e.pay);
+    var total = null;
+    (e.cost || []).forEach(function(c){ if (c.total && !total) total = c.v; });
+    if (!total && e.cost && e.cost.length) total = e.cost[0].v;
+    if (total) out += '<span class="fold-total"><span class="ft-k">금액</span>' + total + '</span>';
+    return '<div class="fold-sum">' + out + '</div>';
+  }
+
   function cardHTML(e, idx){
     var cat = CAT_MAP[e.cat] || {label:"기타"};
     var st = STATUS[e.status] || STATUS["대기"];
-    var past = e.date && daysBetween(parse(e.date), TODAY) > 0 && !st.settled;
+    var isPast = !!(e.date && daysBetween(parse(e.date), TODAY) > 0);
+    var open = isPast && !!foldOpen[e.id];
     var when = e.date
       ? '<span class="when"><span class="cal-ico">◷</span>' + fmtDate(e.date) + (e.dateHint ? ' · ' + e.dateHint : '') + (e.time ? ' · ' + e.time : '') + '</span>'
       : '<span class="when">' + (e.datelabel || '일정 미정') + '</span>';
     var vendor = '<div class="vendor"><span class="k">업체</span><span class="v">' +
       (e.vendor || '<span class="none">미정</span>') + '</span></div>';
-    return '<article class="item' + (e.hero ? " hero-item" : "") + (e.date ? "" : " undated") + (past ? " past" : "") +
-      '" data-cat="' + e.cat + '"' + (e.date ? ' data-date="' + e.date + '"' : "") +
-      ' style="animation-delay:' + Math.min(idx * 45, 320) + 'ms">' +
-      '<div class="card">' +
+    var headOpen = '<div class="card-head"' + (isPast
+      ? ' role="button" tabindex="0" data-fold="' + e.id + '" aria-expanded="' + (open ? "true" : "false") +
+        '" aria-label="지난 일정 — 눌러서 ' + (open ? "접기" : "펼치기") + '"'
+      : '') + '>' +
         '<div class="card-top">' + when +
-          '<span class="badge status ' + st.cls + '">' + e.status + '</span>' +
+          '<span class="ct-right"><span class="badge status ' + st.cls + '">' + e.status + '</span>' +
+            (isPast ? '<span class="fold-chev" aria-hidden="true"></span>' : '') +
+          '</span>' +
         '</div>' +
         '<h3>' + e.title + '</h3>' +
-        vendor +
-        '<div class="flow">' + visitHTML(e) + costHTML(e) + checksHTML(e) + '</div>' +
-        (e.memo ? '<p class="memo">' + e.memo + '</p>' : '') +
-        '<div class="card-foot"><span class="badge cat">' + cat.label + '</span>' +
-          (e.guide ? '<button class="card-link" type="button" data-guide="' + e.guide + '">입주수속 가이드 보기 <span aria-hidden="true">→</span></button>' : '') +
+        (isPast ? foldSumHTML(e) : '') +
+      '</div>';
+    return '<article class="item' + (e.hero ? " hero-item" : "") + (e.date ? "" : " undated") +
+      (isPast ? " past fold" : "") + (isPast && !open ? " is-collapsed" : "") +
+      '" data-cat="' + e.cat + '"' + (e.date ? ' data-date="' + e.date + '"' : "") +
+      ' style="animation-delay:' + Math.min(idx * 45, 320) + 'ms">' +
+      '<div class="card">' + headOpen +
+        '<div class="card-body">' + vendor +
+          '<div class="flow">' + visitHTML(e) + costHTML(e) + checksHTML(e) + '</div>' +
+          (e.memo ? '<p class="memo">' + e.memo + '</p>' : '') +
+          '<div class="card-foot"><span class="badge cat">' + cat.label + '</span>' +
+            (e.guide ? '<button class="card-link" type="button" data-guide="' + e.guide + '">입주수속 가이드 보기 <span aria-hidden="true">→</span></button>' : '') +
+          '</div>' +
         '</div>' +
       '</div></article>';
   }
@@ -2081,6 +2148,35 @@
       clearBtn.hidden = true;
     }
   }
+
+  /* ---------------- 지난 일정 펼치기 / 접기 ---------------- */
+  function applyFold(art, open){
+    if (!art) return;
+    art.classList.toggle("is-collapsed", !open);
+    var head = art.querySelector(".card-head[data-fold]");
+    if (!head) return;
+    head.setAttribute("aria-expanded", open ? "true" : "false");
+    head.setAttribute("aria-label", "지난 일정 — 눌러서 " + (open ? "접기" : "펼치기"));
+    var id = head.getAttribute("data-fold");
+    if (open) foldOpen[id] = true; else delete foldOpen[id];
+  }
+
+  function foldFromEvent(ev){
+    var head = (ev.target && ev.target.closest) ? ev.target.closest(".card-head[data-fold]") : null;
+    if (!head) return;
+    if (ev.target.closest("button, a")) return;
+    var art = head.closest(".item");
+    if (!art) return;
+    applyFold(art, art.classList.contains("is-collapsed"));
+  }
+
+  tlEl.addEventListener("click", foldFromEvent);
+  tlEl.addEventListener("keydown", function(ev){
+    if (ev.key !== "Enter" && ev.key !== " " && ev.key !== "Spacebar") return;
+    if (!(ev.target && ev.target.closest && ev.target.closest(".card-head[data-fold]"))) return;
+    ev.preventDefault();
+    foldFromEvent(ev);
+  });
 
   /* 이사 전 집 정리 · 사전 할 일 (기본 상태는 코드 데이터, 체크는 이 기기에 저장) */
   var PREP = [
