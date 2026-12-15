@@ -812,8 +812,12 @@
   .lay-note b{font-weight:800;color:var(--navy)}
   .lay-foot{margin:0;padding:12px 16px 16px;font-size:13.5px;line-height:1.45;font-weight:800;color:#6B7686;letter-spacing:-.01em}
   .lay-fig{margin:14px 15px 0;padding:8px;border:1px solid #E1E7F0;border-radius:14px;background:#fff}
+  .lay-fig + .lay-fig{margin-top:10px}
   .lay-fig a{display:block;line-height:0;border-radius:10px;overflow:hidden}
   .lay-fig img{display:block;width:100%;height:auto;border-radius:10px}
+  .lay-ok{display:inline-block;margin-left:4px;padding:1.5px 7px;border-radius:6px;background:var(--sage-soft);color:var(--sage-ink);font-size:12px;font-weight:800;letter-spacing:-.01em}
+  .lay-plan{display:block;margin:4px 15px 0;padding:11px 13px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px #E1E7F0;font-size:14.5px;font-weight:800;color:#41505F;letter-spacing:-.01em;text-decoration:none}
+  .lay-plan span{float:right;color:#8B95A3;font-weight:700}
   .lay-fig figcaption{margin-top:8px;font-size:12px;line-height:1.45;font-weight:700;color:#8B95A3;letter-spacing:-.01em;text-align:center}
 
   /* 기존 집 만료 시 나중에 할 일 */
@@ -1381,24 +1385,32 @@
       <p class="bd-sub">방 이름 → 들어갈 가구</p>
     </div>
     <figure class="lay-fig">
-      <a href="floorplan-59c.png?v=20261212c" target="_blank" rel="noopener">
-        <img src="floorplan-59c.png?v=20261212c" alt="힐스테이트 메디알레 59C 새 집 방별 가구 배치 도면" width="1200" height="1000" loading="lazy" decoding="async">
+      <a href="layout-living.png?v=20261215a" target="_blank" rel="noopener">
+        <img src="layout-living.png?v=20261215a" alt="거실 가구 배치 — 위쪽 주방, 아래쪽 창문, 오른쪽 안방. 왼쪽 벽 TV 스탠드(임시), 오른쪽 벽 교구장(배송), 창문 앞 전면책장(배송), 창문 쪽 오른쪽 코너 원형 회전책장" width="1640" height="1488" loading="lazy" decoding="async">
       </a>
-      <figcaption>도면을 누르면 크게 볼 수 있어요</figcaption>
+    </figure>
+    <figure class="lay-fig">
+      <a href="layout-bed3.png?v=20261215a" target="_blank" rel="noopener">
+        <img src="layout-bed3.png?v=20261215a" alt="침실3(아기방) 가구 배치 — 왼쪽 위 붙박이장, 오른쪽 위 문, 왼쪽 벽 쿠시노 침대, 오른쪽 벽 위에서부터 서랍장(배송)·장롱(배송)·스타일러, 아래 창문" width="1640" height="1612" loading="lazy" decoding="async">
+      </a>
+    </figure>
+    <figure class="lay-fig">
+      <a href="layout-anbang.png?v=20261215a" target="_blank" rel="noopener">
+        <img src="layout-anbang.png?v=20261215a" alt="안방 가구 배치 — 왼쪽에서 가운데로 침대, 오른쪽 벽 화장대(붙박이) 아래에서 실외기실 위까지 옷장(설치완료). 위쪽 드레스룸, 왼쪽 거실, 아래 발코니·실외기실" width="1640" height="1584" loading="lazy" decoding="async">
+      </a>
     </figure>
     <div class="lay-grid">
       <div class="lay-card">
         <div class="lay-h"><span class="lay-rm">안방</span></div>
         <ul class="lay-ul">
-          <li>침대</li>
+          <li>침대 — 왼쪽 ~ 가운데</li>
+          <li>옷장 — 오른쪽 벽<span class="lay-ok">설치완료</span></li>
         </ul>
+        <p class="lay-note">옷장은 <b>12/15(화) 설치 완료</b></p>
       </div>
       <div class="lay-card">
         <div class="lay-h"><span class="lay-rm">안방 드레스룸</span></div>
-        <ul class="lay-ul">
-          <li>스타일러</li>
-        </ul>
-        <p class="lay-note">안 되면 → <b>아기방</b></p>
+        <p class="lay-note">스타일러는 <b>침실3</b>로 — 창문 쪽</p>
       </div>
       <div class="lay-card">
         <div class="lay-h"><span class="lay-rm">침실2</span><span class="lay-nm">컴퓨터방</span></div>
@@ -1414,16 +1426,18 @@
         <div class="lay-grp">
           <span class="lay-glbl">이삿짐</span>
           <ul class="lay-ul">
-            <li>쿠시노 침대</li>
+            <li>쿠시노 침대 — 왼쪽 벽</li>
+            <li>스타일러 — 오른쪽 벽</li>
           </ul>
         </div>
         <div class="lay-grp lay-grp--ship">
           <span class="lay-glbl">배송 예정 (나산가구)</span>
           <ul class="lay-ul">
-            <li>주니어옷장</li>
+            <li>주니어옷장 (장롱)</li>
             <li>5단 서랍장</li>
           </ul>
         </div>
+        <p class="lay-note">오른쪽 벽: 문 쪽부터 <b>서랍장 → 장롱 → 스타일러</b></p>
       </div>
       <div class="lay-card">
         <div class="lay-h"><span class="lay-rm">주방</span><span class="lay-nm">냉장고장</span></div>
@@ -1445,21 +1459,22 @@
         <div class="lay-grp">
           <span class="lay-glbl">이삿짐</span>
           <ul class="lay-ul">
-            <li>회전책장 — <b>책 빼둔 빈 상태</b></li>
+            <li>TV스탠드 — 왼쪽 벽 (임시)</li>
+            <li>회전책장 — 창문 쪽 오른쪽 코너, <b>책 빼둔 빈 상태</b></li>
             <li>북카트</li>
-            <li>TV스탠드</li>
           </ul>
         </div>
         <div class="lay-grp lay-grp--ship">
           <span class="lay-glbl">배송 예정 (나산가구)</span>
           <ul class="lay-ul">
-            <li>교구장</li>
-            <li>전면책장</li>
+            <li>교구장 — 오른쪽 벽 (안방 쪽)</li>
+            <li>전면책장 — 창문 앞</li>
           </ul>
         </div>
       </div>
     </div>
-    <p class="lay-foot">12/17(목)</p>
+    <a class="lay-plan" href="floorplan-59c.png?v=20261212c" target="_blank" rel="noopener">전체 도면 크게 보기 (방 위치)<span>12/17(목) ›</span></a>
+    <p class="lay-foot">12/17(목) · 배송·이삿짐 구분은 방별 배치도 참고</p>
   </section>
 
   <section class="board pack" id="packBoard" aria-label="이사 당일 챙길 짐 체크리스트">
