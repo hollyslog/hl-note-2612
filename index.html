@@ -749,8 +749,8 @@
     background:none;border:0;text-align:left;font:inherit;cursor:pointer;
   }
   .pk-row + .pk-row{border-top:1px solid #F3EEE4}
-  .pk-row .ptx{flex:1;min-width:0;font-size:12.6px;line-height:1.5;font-weight:600;color:var(--ink-soft);letter-spacing:-.01em}
-  .pk-row .pnm{display:block;margin-top:2px;font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+  .pk-row .ptx{flex:1;min-width:0;font-size:12.6px;line-height:1.5;font-weight:600;color:var(--ink-soft);letter-spacing:-.01em;word-break:keep-all}
+  .pk-row .pnm{display:block;margin-top:2px;font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:0;word-break:keep-all}
   .pk-row:hover .ptx{color:var(--ink)}
   .pk-row:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
   .pk-row.done .ptx{color:var(--muted);font-weight:500;text-decoration:line-through;text-decoration-color:rgba(122,112,96,.4)}
@@ -1346,7 +1346,7 @@
         <div class="db-card">
           <div class="db-card-h"><b>LG유플러스</b><em class="db-tagx">17:00</em></div>
           <ul class="db-ul">
-            <li>모든 방 랜선 — 단자함 · 포트 개방 요청</li>
+            <li><b>단말 5개</b> — 셋탑·공유기·모뎀 새 집에 있어야 이전설치 (「당일 챙길 짐」에서 체크)</li>
           </ul>
         </div>
         <div class="db-card">
@@ -1505,6 +1505,17 @@
         </div>
       </summary>
       <div class="hb-body" id="separateBagHost"></div>
+    </details>
+    <details class="hollybag" id="lgUnitBag">
+      <summary>
+        <div class="hb-sum">
+          <span class="hb-ico" aria-hidden="true">📶</span>
+          <span class="hb-txt"><b>LG U+ 단말 5개</b><small>분실 주의 — GW·모뎀은 집안 통신함(방) 안</small></span>
+          <span class="hb-cnt" id="lgUnitCnt">0/5</span>
+          <span class="hb-arrow" aria-hidden="true"></span>
+        </div>
+      </summary>
+      <div class="hb-body" id="lgUnitHost"></div>
     </details>
     <details class="hollybag" id="hollySeparateBag">
       <summary>
@@ -2403,7 +2414,7 @@
       var on = !!st0[it.id];
       return '<button type="button" class="pk-row' + (on ? ' done' : '') + '" data-bag="' + it.id + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' +
           '<span class="box' + (on ? ' done' : '') + '" aria-hidden="true"></span>' +
-          '<span class="ptx">' + it.text + '</span>' +
+          '<span class="ptx">' + it.text + (it.memo ? '<span class="pnm">' + it.memo + '</span>' : '') + '</span>' +
         '</button>';
     }).join("");
     if (cntEl) cntEl.textContent = doneCount(st0) + "/" + ITEMS.length;
@@ -2434,8 +2445,16 @@
     {id:"hsep-vest",     text:"수면조끼"},
     {id:"hsep-doll",     text:"애착인형"}
   ];
+  var LG_UNIT = [
+    {id:"lg-dock", text:"WiFi폰 Dock", memo:"OTT 마이메뉴 리모컨 포함"},
+    {id:"lg-gw",   text:"유선홈GW (HGWD-1GR)", memo:"집안 통신함(방) 안"},
+    {id:"lg-wifi", text:"기가 Wi-Fi (GAPM-7500R)"},
+    {id:"lg-stb",  text:"셋탑박스 (UHD4)"},
+    {id:"lg-ftth", text:"FTTH모뎀 (ONT-C504L)", memo:"집안 통신함(방) 안"}
+  ];
   mountBagList("hollyBagHost", "hollyBagCnt", "moving-hollybag-state-v1", HOLLY_BAG);
   mountBagList("separateBagHost", "separateBagCnt", "moving-separatebag-state-v1", SEPARATE_BAG);
+  mountBagList("lgUnitHost", "lgUnitCnt", "moving-lgunit-state-v1", LG_UNIT);
   mountBagList("hollySeparateHost", "hollySeparateCnt", "moving-hollyseparate-state-v1", HOLLY_SEPARATE_BAG);
 
   clearBtn.addEventListener("click", function(){
