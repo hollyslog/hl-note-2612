@@ -582,6 +582,12 @@
   .prep-row.done .ptx{color:var(--muted);font-weight:500;text-decoration:line-through;text-decoration-color:rgba(122,112,96,.4)}
   .prep-row.done .pnm{text-decoration:none}
 
+  /* 빈집 마무리 — 기존 집을 비우고 나오기 전 마지막 점검 */
+  .prep.leave{border-color:#D3DDD2;background:linear-gradient(180deg,#F7FAF6,#EFF5EE)}
+  .prep.leave .prep-head h4{color:var(--sage-ink)}
+  .prep.leave .prep-cnt{background:rgba(95,127,102,.14);color:var(--sage-ink)}
+  .prep.leave .prep-row + .prep-row{border-top:1px solid #E3EBE2}
+
   /* ---------- 이사 당일 집중 보드 ---------- */
   .board{
     margin:18px 0 8px;border-radius:var(--radius);overflow:hidden;
@@ -1550,7 +1556,7 @@
     <div class="pack-body">
       <ul class="later-list">
         <li><b>장기수선충당금 정산</b><span>집주인에게 돌려받기</span></li>
-        <li><b>만료 당일 계량기 촬영</b><span>가스·전기·수도 계량기 사진을 찍고 공과금·관리비 정산</span></li>
+        <li><b>공과금·관리비 정산</b><span>나올 때 찍어 둔 계량기 사진으로 정산 (위 '빈집 마무리' 체크리스트)</span></li>
         <li><b>안방 붙박이장(보루네오)</b><span>유상승계 또는 철거 — 철거 시 250,000원 + 폐기물 처리</span></li>
         <li><b>거실 냉장고장 처분</b><span>12/17(목) 폐기물로 배출 · 1층 지정장소에 놓아달라고 요청</span></li>
       </ul>
@@ -2196,24 +2202,36 @@
     {id:"storage", text:"창고 짐 정리", memo:"이번 주 안에 — 버릴 것·가져갈 것 나누기"}
   ];
   var PREP_KEY = "moving-prep-state-v1";
-  function prepState(){
-    try { return JSON.parse(localStorage.getItem(PREP_KEY) || "{}") || {}; }
+
+  /* 빈집 마무리 — 기존 집을 비우고 나오기 전 마지막 점검 */
+  var LEAVE = [
+    {id:"leave-key",    text:"입주자 키·카드키·집 부속품·시스템 리모컨 한 곳에 모으기", memo:"에어컨·조명 등 리모컨까지 — 현관 한 자리에"},
+    {id:"leave-boiler", text:"보일러는 끄지 않고 '외출' 모드 (10~12℃)", memo:"동파 방지 · 두꺼비집은 그대로, 전등·멀티탭만 끄기"},
+    {id:"leave-drain",  text:"배수구 세정 후 물로 충분히 헹구고 마개 닫기", memo:"세면대·샤워실 · 세정제는 뿌린 채 두지 않기"},
+    {id:"leave-fridge", text:"냉장고 비우고 코드 뺀 뒤 문 살짝 열어두기", memo:"이사업체가 실을 때까지 — 냄새·곰팡이 방지"},
+    {id:"leave-valve",  text:"가스레인지 중간밸브·세탁기 수도꼭지 잠그기", memo:"보일러 밸브는 열어 둔 채로"},
+    {id:"leave-meter",  text:"나오기 직전 가스·전기·수도 계량기 사진 찍기"}
+  ];
+  var LEAVE_KEY = "moving-leave-state-v1";
+
+  function prepState(key){
+    try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; }
     catch(e){ return {}; }
   }
-  function prepSave(st){
-    try { localStorage.setItem(PREP_KEY, JSON.stringify(st)); } catch(e){}
+  function prepSave(key, st){
+    try { localStorage.setItem(key, JSON.stringify(st)); } catch(e){}
   }
   function prepIsDone(it, st){
     return Object.prototype.hasOwnProperty.call(st, it.id) ? !!st[it.id] : !!it.done;
   }
-  function prepHTML(){
-    var st = prepState();
-    var done = PREP.filter(function(it){ return prepIsDone(it, st); }).length;
-    return '<div class="prep" aria-label="이사 전 집 정리 · 사전 할 일">' +
-      '<div class="prep-head"><span aria-hidden="true">🧹</span><h4>이사 전 집 정리 · 사전 할 일</h4>' +
-        '<span class="prep-cnt" id="prepCnt">' + done + '/' + PREP.length + '</span></div>' +
-      '<p class="prep-sub">이사 전에 끝내면 되는 것들 · 체크는 이 기기에 저장됩니다</p>' +
-      PREP.map(function(it){
+  function prepBlock(cfg){
+    var st = prepState(cfg.key);
+    var done = cfg.items.filter(function(it){ return prepIsDone(it, st); }).length;
+    return '<div class="prep' + (cfg.cls ? ' ' + cfg.cls : '') + '" aria-label="' + cfg.aria + '">' +
+      '<div class="prep-head"><span aria-hidden="true">' + cfg.ico + '</span><h4>' + cfg.title + '</h4>' +
+        '<span class="prep-cnt" id="' + cfg.cntId + '">' + done + '/' + cfg.items.length + '</span></div>' +
+      '<p class="prep-sub">' + cfg.sub + '</p>' +
+      cfg.items.map(function(it){
         var on = prepIsDone(it, st);
         return '<button type="button" class="prep-row' + (on ? ' done' : '') + '" data-prep="' + it.id + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' +
             '<span class="box' + (on ? ' done' : '') + '" aria-hidden="true"></span>' +
@@ -2221,6 +2239,14 @@
           '</button>';
       }).join("") +
     '</div>';
+  }
+  function prepHTML(){
+    return prepBlock({key:PREP_KEY, cls:"", ico:"🧹", cntId:"prepCnt",
+        title:"이사 전 집 정리 · 사전 할 일", aria:"이사 전 집 정리 · 사전 할 일",
+        sub:"이사 전에 끝내면 되는 것들 · 체크는 이 기기에 저장됩니다", items:PREP}) +
+      prepBlock({key:LEAVE_KEY, cls:"leave", ico:"🚪", cntId:"leaveCnt",
+        title:"빈집 마무리 · 나가기 전", aria:"기존 집 빈집 마무리 · 나가기 전 점검",
+        sub:"나가기 전 마지막 확인 · 체크는 이 기기에 저장됩니다", items:LEAVE});
   }
 
   /* ---------------- 체크리스트 ---------------- */
@@ -2257,18 +2283,20 @@
     var btn = ev.target.closest ? ev.target.closest("[data-prep]") : null;
     if (!btn) return;
     var id = btn.getAttribute("data-prep"), it = null;
+    var list = PREP, key = PREP_KEY, cntId = "prepCnt";
     PREP.forEach(function(p){ if (p.id === id) it = p; });
+    if (!it) { list = LEAVE; key = LEAVE_KEY; cntId = "leaveCnt"; LEAVE.forEach(function(p){ if (p.id === id) it = p; }); }
     if (!it) return;
-    var st = prepState();
+    var st = prepState(key);
     var now = !prepIsDone(it, st);
     st[id] = now;
-    prepSave(st);
+    prepSave(key, st);
     btn.classList.toggle("done", now);
     btn.setAttribute("aria-checked", now ? "true" : "false");
     var box = btn.querySelector(".box");
     if (box) box.classList.toggle("done", now);
-    var cnt = document.getElementById("prepCnt");
-    if (cnt) cnt.textContent = PREP.filter(function(p){ return prepIsDone(p, st); }).length + "/" + PREP.length;
+    var cnt = document.getElementById(cntId);
+    if (cnt) cnt.textContent = list.filter(function(p){ return prepIsDone(p, st); }).length + "/" + list.length;
   });
 
   /* ---------------- 새 집 입주 후 할 일 ---------------- */
