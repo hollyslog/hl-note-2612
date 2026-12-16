@@ -9,14 +9,23 @@
 </style>
 </head>
 <body>
-<iframe id="fr" src="./index.html?v=390a"></iframe>
+<iframe id="fr" src="./index.html?v=390b"></iframe>
 <script>
   var fr = document.getElementById("fr");
   fr.addEventListener("load", function(){
     try {
       var d = fr.contentDocument, w = fr.contentWindow;
-      var el = d.querySelector(".prep.leave");
-      if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 16);
+      var target = null;
+      if (location.hash === "#lg") {
+        var bag = d.getElementById("lgUnitBag");
+        if (bag) bag.open = true;
+        target = d.getElementById("packBoard");
+      } else if (location.hash === "#transit") {
+        target = d.querySelector(".board.pack");
+      } else {
+        target = d.querySelector(".prep.leave");
+      }
+      if (target) w.scrollTo(0, target.getBoundingClientRect().top + w.scrollY - 12);
     } catch (e) {}
   });
 </script>
