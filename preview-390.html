@@ -15,6 +15,7 @@
   fr.addEventListener("load", function(){
     try {
       var d = fr.contentDocument, w = fr.contentWindow;
+      d.head.insertAdjacentHTML("beforeend", "<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}</style>");
       var target = null;
       function byText(sel, txt){
         var els = d.querySelectorAll(sel);
@@ -23,6 +24,8 @@
       }
       if (location.hash === "#tri") {
         target = byText(".item", "트리니홈");
+      } else if (location.hash === "#d18b") {
+        target = byText(".item", "LG유플러스");
       } else if (location.hash === "#d18") {
         target = d.querySelector('.item[data-date="2026-12-18"]');
       } else if (location.hash === "#moneysum") {
