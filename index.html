@@ -1077,7 +1077,7 @@
     <div class="nextup" id="nextup"></div>
     <button class="peek" id="peekMoney" type="button">
       <span class="pk-ico" aria-hidden="true">₩</span>
-      <span>비용 요약 · <b id="peekSum">확인된 합계 6,921,700원</b></span>
+      <span>비용 요약 · <b id="peekSum">확인된 합계 7,041,700원</b></span>
       <span class="pk-a">보기</span>
     </button>
     <button class="peek peek--day" id="peekDay" type="button">
@@ -1762,7 +1762,14 @@
      cost:[{k:"총액", v:"740,000원", total:true, n:"개당 380,000원 · 2대 20,000원 할인"},
            {k:"잔금", v:"740,000원"}],
      pay:"unpaid",
-     checks:["업체 010-5255-1111로 진행 방식·일정 정하기 (키불출 후 시공 / 도둑시공)"]}
+     checks:["업체 010-5255-1111로 진행 방식·일정 정하기 (키불출 후 시공 / 도둑시공)"]},
+
+    {id:19, date:null, datelabel:"일정 미정", cat:"build", status:"대기",
+     title:"팬트리 문 절단",
+     visit:{state:"일정 미정", text:"문 절단 진행 예정 · 일정·업체 미정"},
+     cost:[{k:"총액", v:"120,000원", total:true},
+           {k:"잔금", v:"120,000원"}],
+     pay:"unpaid"}
   ];
 
   /* 할 일 / 체크리스트 (방별) */
@@ -1788,7 +1795,9 @@
                           memo:"12/15(화) 신청 완료 · 비대면 설치"},
     {room:"거실 / 홀리방", text:"소파(에싸 브루클린 컴팩트 4인) — 이사 후 결정"},
     {room:"컴퓨터방",     text:"기존 데스커 책상 사이즈 확인 후 유지",
-                          memo:"새 책상 미구매 · 기존 데스커 사이즈 확인 후 그대로 사용"}
+                          memo:"새 책상 미구매 · 기존 데스커 사이즈 확인 후 그대로 사용"},
+    {room:"공통",         text:"팬트리 문 절단 진행", status:"일정 미정",
+                          memo:"120,000원 미결제 · 일정·업체 미정"}
   ];
 
   /* ---------------- 비용 요약 데이터 ---------------- */
@@ -1820,7 +1829,9 @@
     {name:"SK매직 정수기 이전설치", sub:"12/18(금) 방문 · 해체 시 28,000원 별도", amt:38000, paidAmt:0,
      total:"38,000원", paid:"0원", left:"38,000원", pay:"unpaid"},
     {name:"힘펠 복합환풍기 (노바 · 2대)", sub:"개당 380,000원 · 2대 20,000원 할인 · 예약 전 · 도둑시공/키불출 후 시공", amt:740000, paidAmt:0,
-     total:"740,000원", paid:"0원", left:"740,000원", pay:"unpaid"}
+     total:"740,000원", paid:"0원", left:"740,000원", pay:"unpaid"},
+    {name:"팬트리 문 절단", sub:"일정·업체 미정", amt:120000, paidAmt:0,
+     total:"120,000원", paid:"0원", left:"120,000원", pay:"unpaid"}
   ];
 
   var PLANS = [
@@ -1866,7 +1877,7 @@
       '</div>' +
       '<div class="mf-row"><span class="mf-k">결제한 금액</span><span class="mf-v">나산 제품가 1,266,400 · 보루네오 816,000 · 트리니홈 434,000 · 한스클린 361,200 · 계약금 230,000' +
         '<small>트리니홈 434,000 = 제품 379,000 + 배송비·멀티탭 55,000 · 계약금 230,000 = yes2424 100,000 + 탄성코트 50,000 + 줄눈 70,000 + 새집증후군 10,000</small></span></div>' +
-      '<div class="mf-row"><span class="mf-k">남은 금액</span><span class="mf-v">yes2424 1,700,000 · 탄성코트 350,000 · 줄눈 340,000 · 새집증후군 360,000 · 배송비 230,000 · LG 56,100 · SK 38,000 · 힘펠 740,000' +
+      '<div class="mf-row"><span class="mf-k">남은 금액</span><span class="mf-v">yes2424 1,700,000 · 탄성코트 350,000 · 줄눈 340,000 · 새집증후군 360,000 · 배송비 230,000 · LG 56,100 · SK 38,000 · 힘펠 740,000 · 팬트리 문 절단 120,000' +
         '<small>배송비 230,000 = 나산 130,000 + 보루네오 100,000</small></span></div>' +
       '<div class="mf-row"><span class="mf-k">선물 · 합계 제외</span><span class="mf-v">파크론 거실·주방 매트 2,400,000원 — 홀리 외할머니 선물' +
         '<small>우리 총금액·결제한 금액·남은 금액 어디에도 넣지 않고 계산 · 시공 후 차액은 파크론 기준으로 환불</small></span></div>' +
