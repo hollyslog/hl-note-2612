@@ -1077,7 +1077,7 @@
     <div class="nextup" id="nextup"></div>
     <button class="peek" id="peekMoney" type="button">
       <span class="pk-ico" aria-hidden="true">₩</span>
-      <span>비용 요약 · <b id="peekSum">확인된 합계 7,281,700원</b></span>
+      <span>비용 요약 · <b id="peekSum">확인된 합계 7,551,700원</b></span>
       <span class="pk-a">보기</span>
     </button>
     <button class="peek peek--day" id="peekDay" type="button">
@@ -1542,7 +1542,7 @@
     <div class="money-head">
       <div class="mh-txt">
         <h3>비용 요약</h3>
-        <p class="money-sub">15개 항목 금액 확인 완료 · 파크론 매트는 홀리 외할머니 선물이라 우리 합계에서 제외 · 대출·잔금 관련 금액은 넣지 않음</p>
+        <p class="money-sub">16개 항목 금액 확인 완료 · 파크론 매트는 홀리 외할머니 선물이라 우리 합계에서 제외 · 대출·잔금 관련 금액은 넣지 않음</p>
       </div>
       <div class="money-total">
         <span class="mt-k">총금액 합계</span>
@@ -1781,10 +1781,16 @@
 
     {id:21, date:"2026-12-23", cat:"build", status:"확정",
      title:"커튼·블라인드 설치",
+     vendor:"커튼앤홈 · 010-5149-3307",
      visit:{state:"확정", text:"12/23(수) 설치"},
-     cost:[{k:"총액", v:"미정", total:true},
-           {k:"결제", v:"0원"}],
-     pay:"unpaid"}
+     cost:[{k:"총액", v:"270,000원", total:true},
+           {k:"계약금", v:"70,000원"},
+           {k:"잔금", v:"200,000원", n:"출고 직후"}],
+     pay:"deposit",
+     checks:["납품일 계약서 표기 12/23~24 — 12/24는 오키나와 출국일이라 12/23(수) 설치로 확인 필요",
+             "기존 커튼 3EA(거실·안방) 찾아두기 — 12/23(수) 설치 전까지",
+             "잔금 200,000원 이체 — 기업은행 010-5149-3307 성승현"],
+     memo:"중간방: 블라인드 R화이트 1 (럭셔리) · 방: 블라인드 암막 1 (크림) · 드레스룸: 블라인드 소프트 1 (다크그레이) · 거실·안방: 기존 커튼 설치 3EA · 계약일 2026.12.18(금) · 납품일 계약서 표기 12/23~24 · 증빙·세금계산서 요청 시 부가세 10% 별도"}
   ];
 
   /* 할 일 / 체크리스트 (방별) */
@@ -1813,8 +1819,10 @@
                           memo:"새 책상 미구매 · 기존 데스커 사이즈 확인 후 그대로 사용"},
     {room:"공통",         text:"팬트리 문 수리 (절단) — 12/21(월) 09:00", status:"일정 확정", done:true,
                           memo:"120,000원 미결제"},
+    {room:"공통",         text:"커튼앤홈 계약 완료 (12/18 금) — 총 270,000원 · 계약금 70,000원 이체", status:"확정", done:true,
+                          memo:"잔금 200,000원 · 기업은행 010-5149-3307 성승현 · 12/23(수) 설치 · 증빙 요청 시 부가세 10% 별도"},
     {room:"공통",         text:"기존 커튼 찾아두기", status:"12/23(수) 전",
-                          memo:"12/23(수) 커튼·블라인드 설치 전까지"},
+                          memo:"거실·안방 기존 커튼 3EA · 12/23(수) 커튼·블라인드 설치 전까지"},
     {room:"공통",         text:"TV 무타공 후기 작성", status:"후기 작성 시",
                           memo:"240,000원 결제 완료 · 후기 작성 시 30,000원 할인"}
   ];
@@ -1852,7 +1860,9 @@
     {name:"팬트리 문 수리 (절단)", sub:"12/21(월) 09:00 수리", amt:120000, paidAmt:0,
      total:"120,000원", paid:"0원", left:"120,000원", pay:"unpaid"},
     {name:"TV 무타공", sub:"12/19(토) 결제 · 후기 작성 시 30,000원 할인", amt:240000, paidAmt:240000,
-     total:"240,000원", paid:"240,000원", left:"0원", pay:"full"}
+     total:"240,000원", paid:"240,000원", left:"0원", pay:"full"},
+    {name:"커튼·블라인드 설치 (커튼앤홈)", sub:"12/18(금) 계약 · 12/23(수) 설치 · 블라인드 3 + 거실·안방 기존 커튼 3EA", amt:270000, paidAmt:70000,
+     total:"270,000원", paid:"70,000원", left:"200,000원", pay:"deposit"}
   ];
 
   var PLANS = [
@@ -1896,14 +1906,14 @@
         '<div class="mt paid"><span class="mt-t">결제한 금액 합계</span><span class="mt-n">' + comma(paid) + '원</span></div>' +
         '<div class="mt rest"><span class="mt-t">남은 금액 합계</span><span class="mt-n">' + comma(rest) + '원</span></div>' +
       '</div>' +
-      '<div class="mf-row"><span class="mf-k">결제한 금액</span><span class="mf-v">나산 제품가 1,266,400 · 보루네오 816,000 · 트리니홈 434,000 · 한스클린 361,200 · TV 무타공 240,000 · 계약금 230,000' +
-        '<small>트리니홈 434,000 = 제품 379,000 + 배송비·멀티탭 55,000 · 계약금 230,000 = yes2424 100,000 + 탄성코트 50,000 + 줄눈 70,000 + 새집증후군 10,000</small></span></div>' +
-      '<div class="mf-row"><span class="mf-k">남은 금액</span><span class="mf-v">yes2424 1,700,000 · 탄성코트 350,000 · 줄눈 340,000 · 새집증후군 360,000 · 배송비 230,000 · LG 56,100 · SK 38,000 · 힘펠 740,000 · 팬트리 문 수리 120,000' +
+      '<div class="mf-row"><span class="mf-k">결제한 금액</span><span class="mf-v">나산 제품가 1,266,400 · 보루네오 816,000 · 트리니홈 434,000 · 한스클린 361,200 · TV 무타공 240,000 · 계약금 300,000' +
+        '<small>트리니홈 434,000 = 제품 379,000 + 배송비·멀티탭 55,000 · 계약금 300,000 = yes2424 100,000 + 탄성코트 50,000 + 줄눈 70,000 + 새집증후군 10,000 + 커튼앤홈 70,000</small></span></div>' +
+      '<div class="mf-row"><span class="mf-k">남은 금액</span><span class="mf-v">yes2424 1,700,000 · 탄성코트 350,000 · 줄눈 340,000 · 새집증후군 360,000 · 배송비 230,000 · LG 56,100 · SK 38,000 · 힘펠 740,000 · 팬트리 문 수리 120,000 · 커튼앤홈 200,000' +
         '<small>배송비 230,000 = 나산 130,000 + 보루네오 100,000</small></span></div>' +
       '<div class="mf-row"><span class="mf-k">선물 · 합계 제외</span><span class="mf-v">파크론 거실·주방 매트 2,400,000원 — 홀리 외할머니 선물' +
         '<small>우리 총금액·결제한 금액·남은 금액 어디에도 넣지 않고 계산 · 시공 후 차액은 파크론 기준으로 환불</small></span></div>' +
-      '<div class="mf-row"><span class="mf-k">별도 · 변동</span><span class="mf-v">SK매직 해체 28,000원 · TV 무타공 후기 30,000원 할인' +
-        '<small>이사업체가 해체하면 28,000원 절약 · TV 무타공은 후기 작성 시 30,000원 할인 (아직 미적용)</small></span></div>' +
+      '<div class="mf-row"><span class="mf-k">별도 · 변동</span><span class="mf-v">SK매직 해체 28,000원 · TV 무타공 후기 30,000원 할인 · 커튼앤홈 증빙 요청 시 부가세 10% 별도' +
+        '<small>이사업체가 해체하면 28,000원 절약 · TV 무타공은 후기 작성 시 30,000원 할인 (아직 미적용) · 커튼앤홈은 증빙·세금계산서 요청 시 부가세 10% 별도 부과</small></span></div>' +
       '<div class="plans"><div class="pl-h">예정 · 검토 중<span class="pl-n">' + PLANS.length + '</span></div><ul>' +
         PLANS.map(function(p){
           return '<li><span class="pl-nm">' + p.name + '</span><span class="pl-amt">' + p.amt + '</span>' +
